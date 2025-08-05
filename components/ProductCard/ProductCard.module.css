@@ -1,0 +1,120 @@
+
+.card {
+  border: 1px solid #eee;
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 10px;
+  text-align: center;
+  background: #fffdfa;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease;
+  color: black;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.imageContainer {
+  position: relative;
+  width: 100%;
+  height: 220px; /* Fixed height for image area */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f9f9f9;
+}
+
+.image {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
+
+/*.image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+}*/
+
+.name {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 10px 0 4px;
+}
+
+.price {
+  font-size: 0.9rem;
+  color: #888;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.addBtn,
+.removeBtn {
+  margin-top: 10px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.addBtn {
+  background-color: #ff4d6d;
+  color: white;
+  margin-right: 6px;
+}
+
+.removeBtn {
+  background-color: #555353;
+}
+
+.addBtn:hover {
+  background-color: #f27f94;
+}
+
+.removeBtn:hover {
+  background-color: #cec9c9;
+}
+
+.inCart {
+  font-size: 0.85rem;
+  color: #3e3d3d;
+  margin-top: 6px;
+}
+
+/*.imageContainer {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}*/
+
+.wishlistIcon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 24px;
+  cursor: pointer;
+  
+  z-index: 2;
+}
+
+.heartIcon {
+  color: #ff4d4d;
+  transition: transform 0.2s ease-in-out;
+}
+
+.heartIcon:hover {
+  transform: scale(1.2);
+}
+
