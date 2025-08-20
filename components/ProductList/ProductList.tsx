@@ -26,14 +26,14 @@ export default function ProductList({products, onAddToCart,onRemoveFromCart,  ca
         <div className={styles.grid}>
       {products.map((product) => (
         <ProductCard
-          key={product.productId}
+          key={product._id}
           product={product}
           onAddToCart={onAddToCart}
           onRemove={onRemoveFromCart}
-          isInCart={cartItems.some((item) => item.productId === product.productId)}
-          quantity={cartItems.find((item) => item.productId === product.productId)?.quantity || 0}
+          isInCart={cartItems.some((item) => item._id === product._id)}
+          quantity={cartItems.find((item) => item._id === product._id)?.quantity || 0}
           onWishlistToggle={() => toggleWishlist(product)}
-          isWishlisted={wishlist.some(item => item.productId === product.productId)}
+          isWishlisted={wishlist.some(item => item._id === product._id)}
         />
       ))}
     </div>

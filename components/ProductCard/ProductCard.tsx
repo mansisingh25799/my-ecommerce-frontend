@@ -46,7 +46,7 @@ export default function ProductCard({product, onAddToCart, onRemove, quantity = 
 
                 </div>
                 <img 
-                    src={product.imageUrl || 'https://via.placeholder.com/250x160'}
+                    src={product.image || 'https://via.placeholder.com/250x160'}
                     alt={product.name}
                     className={styles.image} />
             </div>

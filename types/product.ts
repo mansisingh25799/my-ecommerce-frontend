@@ -1,14 +1,16 @@
 import { ReactNode } from "react"
 
 export type Product = {
-    
-    productId: number
-    name: string
-    description: string
-    imageUrl: string
-    price: number
-    ratings?: number
-    cartCount?: number
+
+    _id?: string;
+    productId: number;
+    productUrl?: string;
+    name: string;
+    description?: string;
+    image: string;
+    price: number;
+    ratings?: number;
+    cartCount?: number;
     quantity?: number;
     category?: string;
     brand?: string;

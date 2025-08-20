@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import logo from "./public/assets/logo.png"
 import Image from "next/image";
 import styles from './Navbar.module.css';
@@ -12,28 +12,29 @@ import { FaHeart,  FaShoppingBag, FaUser } from "react-icons/fa";
 import { useCart } from "../../context/cartContext";
 import WishlistModal from "../cartModal/wishlistModal";
 import CartModal from "../cartModal/cartModal";
+import Link from "next/link";
 
 
 
 
 const navLinks: NavbarLinkType[] = [
     {label:'MEN' ,  href: '#', subMenu: [
-        {label: 'T-Shirts', href: '/tshirts'},
-        {label: 'Jeans', href: '/jeans'},
-        {label: 'Shirts', href: '/shirts'},
-        {label: 'Jackets', href: '/jackets'}
+        {label: 'T-Shirts', href: '/category/tshirts'},
+        {label: 'Jeans', href: '/category/jeans'},
+        {label: 'Shirts', href: '/category/shirts'},
+        {label: 'Jackets', href: '/category/jackets'}
     ]},
     {label:'WOMEN' ,  href: '#', subMenu: [
-        {label: 'Dresses', href: '/dresses'},
-        {label: 'Tops', href: '/tops'},
-        {label: 'Skirts', href: '/skirts'},
-        {label: 'Handbags', href: '/handbags'}
+        {label: 'Dresses', href: '/category/dresses'},
+        {label: 'Tops', href: '/category/tops'},
+        {label: 'Skirts', href: '/category/skirts'},
+        {label: 'Handbags', href: '/category/handbags'}
     ]},
     {label:'KIDS' ,  href: '#', subMenu: [
-        {label: 'T-Shirts', href: '/kids-tshirts'},
-        {label: 'Shorts', href: '/kids-shorts'},
-        {label: 'Shoes', href: '/kids-shoes'},
-        {label: 'Toys', href: '/kids-toys'}
+        {label: 'T-Shirts', href: '/category/kid_tshirts'},
+        {label: 'Shorts', href: '/category/kid_shorts'},
+        {label: 'Shoes', href: '/category/kid_shoes'},
+        {label: 'Toys', href: '/category/kid_toys'}
     ]}
 ];
 
@@ -49,9 +50,27 @@ export default function Navbar(props: Props){
 
     const [showCart, setShowCart] = useState(false);
     const [showWishlist, setShowWishlist] = useState(false);
+    const [showProfileMenu, setShowProfileMenu] = useState(false);
+    
+    const profileMenuRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        profileMenuRef.current &&
+        !profileMenuRef.current.contains(event.target as Node)
+      ) {
+        setShowProfileMenu(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
     const navIcons: NavbarIconType[] = [
-      { icon: <FaUser />, label: 'Profile', href: '#', onClick: () => {} },
+      { icon: <FaUser />, label: 'Profile', href: '#', onClick: () => setShowProfileMenu((prev) => !prev), },
       { icon: <FaHeart />, label: `wishlist(${wishlistCount})` , href: '#', onClick: () => setShowWishlist(true) },
       { icon: <FaShoppingBag/>, label: `Cart(${cartCount})`, href: '#', onClick: () => setShowCart(true) },
     ];
@@ -65,16 +84,17 @@ export default function Navbar(props: Props){
         <nav className={styles.navbar}>
             {/*left */}
             <div className={styles.left}>
-                <div className={styles.logo}>
-                    <Image
-                    src="/assets/logo1.jpg" 
-                    alt = "shoppie stoppie logo"
-                    width={100}
-                    height={100}
-                    />
-                
-                   <span className={styles.brandText}>Shoppie Stoppie</span>
-                </div>
+                <Link href="/" style={{ textDecoration: "none", color: "inherit" }}>
+                    <div className={styles.logo} style={{ cursor: "pointer" }}>
+                        <Image
+                            src="/assets/logo1.jpg"
+                            alt="shoppie stoppie logo"
+                            width={100}
+                            height={100}
+                        />
+                        <span className={styles.brandText}>Shoppie Stoppie</span>
+                    </div>
+                </Link>
                 <ul className={styles.links}>
                     {navLinks.map((link) => (
                         <NavbarLink key={link.label} link={link} isActive={activeDropdown === link.label}
@@ -91,10 +111,18 @@ export default function Navbar(props: Props){
             </div>
 
             {/*Right */}
-            <div className={styles.right}>
+            <div className={styles.right} ref={profileMenuRef}>
                 {navIcons.map((icon) => (
-                    <div key={icon.label} onClick={icon.onClick} style={{ cursor: 'pointer' }}>
+                    <div key={icon.label} onClick={icon.onClick} style={{ cursor: 'pointer', position: "relative" }}>
                         <NavbarIcon key={icon.label} icon={icon} />
+
+                        {/* Profile Dropdown */}
+                        {icon.label === "Profile" && showProfileMenu && (
+                            <div className={styles.profileDropdown}>
+                                <Link href="/login" onClick={() => setShowProfileMenu(false)}>Login</Link>
+                                <Link href="/register" onClick={() => setShowProfileMenu(false)}>Register</Link>
+                            </div>
+                        )}
                     </div>
                     
                 ))}

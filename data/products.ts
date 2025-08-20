@@ -1,32 +1,30 @@
+import scrapedData from "./products.json";
 import { Product } from "../types/product";
 
-export const products: Product[] = [
-  {
-    productId: 1,
-    name: "Men's Cotton T-Shirt",
-    description: "Comfortable cotton T-shirt for daily wear",
-    imageUrl: "https://example.com/tshirt1.jpg",
-    price: 499,
-    ratings: 4.5,
-    quantity: 1,
-    
-  },
-  {
-    productId: 2,
-    name: "Men's Polo T-Shirt",
-    description: "Stylish polo T-shirt with soft fabric",
-    imageUrl: "https://example.com/tshirt2.jpg",
-    price: 799,
-    ratings: 4.2,
-    quantity: 1,
-  },
-  {
-    productId: 3,
-    name: "Women's Casual Top",
-    description: "Trendy casual top for women",
-    imageUrl: "https://example.com/top1.jpg",
-    price: 599,
-    ratings: 4.3,
-    quantity: 1,
-  },
-];
+// Add a type assertion so TypeScript knows the shape of the scraped data
+const typedScrapedData = scrapedData as Array<{
+  name: string;
+  brand: string;
+  price: number;
+  originalPrice: number;
+  discount: string;
+  image: string;
+  productUrl: string;
+  category: string;
+}>;
+
+// Convert scraped data into your Product[] type
+export const products: Product[] = typedScrapedData.map((p, index) => ({
+  productId: index + 1,
+  name: p.name,
+  description: "No description available", 
+  imageUrl: p.image,
+  image: p.image, 
+  price: Number(String(p.price).replace(/[₹,]/g, "")),
+  ratings: 4.5,
+  quantity: 1,
+  category: "tshirts", 
+  brand: p.brand,
+  originalPrice: Number(String(p.originalPrice).replace(/[₹,]/g, "")),
+  discount: String(p.discount),
+}));

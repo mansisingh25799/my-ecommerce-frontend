@@ -15,7 +15,17 @@ export default function WishlistModal({ onClose }: { onClose: () => void }) {
         {wishlist.length === 0 ? <p>No items in wishlist.</p> :
           <ul>
             {wishlist.map((item) => (
-              <li key={item.productId}>{item.name}</li>
+              <li key={item._id} className={styles.cartItem}>
+                <img
+                  src={item.image} 
+                  alt={item.name} 
+                  className={styles.cartItemImage} 
+                />
+                <div>
+                  <p className={styles.itemName}>{item.name}</p>
+                  <p>Price: ₹{item.price}</p>
+                </div>
+              </li>
             ))}
           </ul>
         }

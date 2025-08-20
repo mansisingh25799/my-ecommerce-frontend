@@ -1,27 +1,36 @@
 'use client';
 
-
+import axios from "axios";
+import { useEffect, useState } from "react";
 import ProductList from '../../components/ProductList/ProductList';
 import Navbar from '../../components/Navbar/Navbar';
 import { Product } from '../../types/product';
 import { useCart } from '../../context/cartContext';
 
-const sampleProducts: Product[] = [
-  { productId: 1, name: 'T-Shirt', price: 499, imageUrl: "/assets/tshirt.jpg", ratings: 4.2, description: 'colorblocked blue cotton T-shirt' },
-  { productId: 2, name: 'Jeans', price: 1199, imageUrl: "/assets/jeans.jpg", ratings: 4.5, description:'Charcoal denim jeans' },
-  { productId: 3, name: 'Shoes', price: 1499, imageUrl: "/assets/shoes.jpg", ratings: 4.0, description: 'white sneaker' },
-];
+
+
 
 
 export default function HomePage() {
   const { cart, AddToCart, RemoveFromCart } = useCart();
+  const [products, setProducts] = useState<Product[]>([]);
+
+  useEffect(() => {
+  axios.get("http://localhost:8000/products")
+    .then((response) => {
+      setProducts(response.data.products || response.data);
+    })
+    .catch((error) => {
+      console.error("Error fetching products:", error);
+    });
+}, []);
 
   return (
     <>
-      <Navbar/>
+      
       <main style={{ padding: '20px' }}></main>
       <ProductList
-        products={sampleProducts}
+        products={products}
         onAddToCart={AddToCart}
         onRemoveFromCart={RemoveFromCart}
         cartItems={cart}

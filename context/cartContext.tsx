@@ -12,6 +12,8 @@ type cartContextType = {
    // addToWishlist?: (product: Product) => void;
    // removeFromWishlist?: (product: Product) => void;
     toggleWishlist: (product: Product) => void;
+    increaseQuantity: (_id: string) => void;
+    decreaseQuantity: (_id: string) => void;
 }
 
 
@@ -34,10 +36,10 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 
     const AddToCart = (product: Product) => {
       setCart((prev) => {
-        const existingProduct = prev.find(item => item.productId === product.productId);
+        const existingProduct = prev.find(item => item._id === product._id);
         if (existingProduct) {
           return prev.map(item =>
-            item.productId === product.productId
+            item._id === product._id
               ? { ...item, quantity: item.quantity + 1 }
               : item
           );
@@ -51,7 +53,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       setCart((prevCart) => {
           return prevCart
               .map((item) => {
-                  if (item.productId === product.productId) {
+                  if (item._id === product._id) {
                       const updatedQuantity = (item.quantity || 1) - 1;
                       return { ...item, quantity: updatedQuantity };
                   }
@@ -63,16 +65,39 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 
     const toggleWishlist = (product: Product) => {
       setWishlist(prev =>
-      prev.some(item => item.productId === product.productId)
-      ? prev.filter(item => item.productId !== product.productId)
+      prev.some(item => item._id === product._id)
+      ? prev.filter(item => item._id !== product._id)
       : [...prev, product]
   );
 
     };
 
+    const increaseQuantity = (_id: string) => {
+        setCart((prev) =>
+            prev.map(item =>
+                item._id === _id
+                    ? { ...item, quantity: item.quantity + 1 }
+                    : item
+            )
+        );
+    };
+
+    const decreaseQuantity = (_id: string) => {
+        setCart((prev) =>
+            prev
+                .map(item =>
+                    item._id === _id
+                        ? { ...item, quantity: item.quantity - 1 }
+                        : item
+                )
+                .filter(item => item.quantity > 0)
+        );
+    };
+
+
 
     return(
-        <CartContext.Provider value={{cart, AddToCart, RemoveFromCart, wishlist, toggleWishlist}}>
+        <CartContext.Provider value={{cart, AddToCart, RemoveFromCart, wishlist, toggleWishlist, increaseQuantity, decreaseQuantity}}>
             {children}
         </CartContext.Provider>
     );

@@ -2,6 +2,8 @@ import "./globals.css";
 import { Inter } from 'next/font/google';
 import { Metadata } from "next";
 import { CartProvider } from "../../context/cartContext";
+import { AuthProvider } from "../../context/authContext";
+import Navbar from "../../components/Navbar/Navbar";
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -14,11 +16,14 @@ export default function RootLayout({children,}: Readonly<{children: React.ReactN
   return (
     <html lang="en">
       <body className={inter.className}>
-        <CartProvider>
+        <AuthProvider>
+          <CartProvider>
+            <Navbar />
+            {children}
         
-           {children}
+          </CartProvider>
+        </AuthProvider>
         
-        </CartProvider>
         
        </body>
     </html>
